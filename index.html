@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SITTA - Sistem Informasi Tiras & Transaksi Bahan Ajar Universitas Terbuka">
+  <title>Login - SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <div class="login-wrapper">
+    <div class="login-container">
+      <!-- Brand Side -->
+      <div class="login-brand">
+        <img src="img/logout.png" alt="Logo UT" class="brand-logo">
+        <h1>SITTA</h1>
+        <p>Sistem Informasi Tiras &amp; Transaksi Bahan Ajar<br>Universitas Terbuka</p>
+      </div>
+
+      <!-- Form Side -->
+      <div class="login-form-section">
+        <h2>Selamat Datang</h2>
+        <p class="subtitle">Masuk ke akun SITTA Anda</p>
+
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon-wrapper">
+              <span class="icon">✉</span>
+              <input type="email" id="email" placeholder="contoh@ut.ac.id" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon-wrapper">
+              <span class="icon">🔒</span>
+              <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnLogin">Masuk</button>
+        </form>
+
+        <div class="form-footer">
+          <a onclick="showModal('modalLupa')" id="btnLupaPassword">Lupa Password?</a>
+          <a onclick="showModal('modalDaftar')" id="btnDaftar">Daftar Akun</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div class="modal-overlay" id="modalLupa">
+    <div class="modal-box">
+      <h3>🔑 Lupa Password?</h3>
+      <p>Silakan hubungi administrator SITTA di <strong>admin@ut.ac.id</strong> atau telepon <strong>(021) 7490941</strong> untuk melakukan reset password akun Anda.</p>
+      <button class="btn btn-primary" onclick="closeModal('modalLupa')">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div class="modal-overlay" id="modalDaftar">
+    <div class="modal-box">
+      <h3>📝 Pendaftaran Akun</h3>
+      <p>Pendaftaran akun SITTA hanya dapat dilakukan melalui UPBJJ-UT masing-masing daerah. Silakan hubungi UPBJJ-UT terdekat untuk informasi lebih lanjut.</p>
+      <button class="btn btn-primary" onclick="closeModal('modalDaftar')">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

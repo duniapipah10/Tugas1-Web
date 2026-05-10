@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard SITTA - Menu utama sistem pemesanan bahan ajar Universitas Terbuka">
+  <title>Dashboard - SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <!-- Mobile Toggle -->
+  <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">UT</div>
+        <div>
+          <h2>SITTA</h2>
+          <span>Universitas Terbuka</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <span class="nav-icon">🏠</span> Dashboard
+        </a>
+        <a href="stok.html" class="nav-item">
+          <span class="nav-icon">📚</span> Bahan Ajar
+        </a>
+        <a href="tracking.html" class="nav-item">
+          <span class="nav-icon">🚚</span> Tracking Pengiriman
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Laporan sedang dalam pengembangan', 'info')">
+          <span class="nav-icon">📊</span> Laporan
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Monitoring DO sedang dalam pengembangan', 'info')">
+          <span class="nav-icon">📈</span> Monitoring DO
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Rekap sedang dalam pengembangan', 'info')">
+          <span class="nav-icon">📋</span> Rekap Bahan Ajar
+        </a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Histori sedang dalam pengembangan', 'info')">
+          <span class="nav-icon">🕓</span> Histori Transaksi
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item" onclick="logout()" id="btnLogout" style="color: var(--accent-red);">
+          <span class="nav-icon">🚪</span> Keluar
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 id="greeting">Selamat Datang!</h1>
+          <p id="greetingSub">Kelola bahan ajar Universitas Terbuka dengan mudah</p>
+        </div>
+        <div class="user-info">
+          <div>
+            <div style="font-weight:600;font-size:14px;text-align:right" id="userName">User</div>
+            <div style="font-size:12px;color:var(--text-muted);text-align:right" id="userRole">Role</div>
+          </div>
+          <div class="user-avatar" id="userAvatar">U</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">📚</div>
+          <div class="stat-value" id="totalBahan">0</div>
+          <div class="stat-label">Total Bahan Ajar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan">📦</div>
+          <div class="stat-value" id="totalStok">0</div>
+          <div class="stat-label">Total Stok</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">🚚</div>
+          <div class="stat-value" id="totalPengiriman">0</div>
+          <div class="stat-label">Pengiriman Aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">👥</div>
+          <div class="stat-value" id="totalUser">0</div>
+          <div class="stat-label">Pengguna Terdaftar</div>
+        </div>
+      </div>
+
+      <!-- Menu Section -->
+      <h2 class="section-title">Menu Utama</h2>
+      <div class="menu-grid">
+        <a href="stok.html" class="menu-card">
+          <div class="menu-icon" style="background:rgba(59,130,246,0.12);color:var(--accent-blue)">📚</div>
+          <h3>Informasi Bahan Ajar</h3>
+          <p>Lihat dan kelola stok bahan ajar yang tersedia di seluruh lokasi</p>
+        </a>
+        <a href="tracking.html" class="menu-card">
+          <div class="menu-icon" style="background:rgba(6,182,212,0.12);color:var(--accent-cyan)">🚚</div>
+          <h3>Tracking Pengiriman</h3>
+          <p>Lacak status pengiriman bahan ajar menggunakan nomor Delivery Order</p>
+        </a>
+        <a href="#" class="menu-card" onclick="showToast('Fitur Laporan sedang dalam pengembangan', 'info')">
+          <div class="menu-icon" style="background:rgba(139,92,246,0.12);color:var(--accent-purple)">📊</div>
+          <h3>Laporan</h3>
+          <p>Akses laporan distribusi dan pengiriman bahan ajar per periode</p>
+        </a>
+        <a href="#" class="menu-card" onclick="showToast('Fitur Monitoring DO sedang dalam pengembangan', 'info')">
+          <div class="menu-icon" style="background:rgba(16,185,129,0.12);color:var(--accent-green)">📈</div>
+          <h3>Monitoring Progress DO</h3>
+          <p>Pantau progress setiap Delivery Order secara real-time</p>
+        </a>
+        <a href="#" class="menu-card" onclick="showToast('Fitur Rekap sedang dalam pengembangan', 'info')">
+          <div class="menu-icon" style="background:rgba(245,158,11,0.12);color:var(--accent-orange)">📋</div>
+          <h3>Rekap Bahan Ajar</h3>
+          <p>Rekapitulasi data bahan ajar berdasarkan lokasi dan periode</p>
+        </a>
+        <a href="#" class="menu-card" onclick="showToast('Fitur Histori sedang dalam pengembangan', 'info')">
+          <div class="menu-icon" style="background:rgba(239,68,68,0.12);color:var(--accent-red)">🕓</div>
+          <h3>Histori Transaksi</h3>
+          <p>Riwayat seluruh transaksi pemesanan bahan ajar yang pernah dilakukan</p>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Init dashboard
+    checkAuth();
+    initDashboard();
+  </script>
+</body>
+</html>

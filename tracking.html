@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tracking Pengiriman Bahan Ajar - SITTA Universitas Terbuka">
+  <title>Tracking Pengiriman - SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">UT</div>
+        <div><h2>SITTA</h2><span>Universitas Terbuka</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+        <a href="stok.html" class="nav-item"><span class="nav-icon">📚</span> Bahan Ajar</a>
+        <a href="tracking.html" class="nav-item active"><span class="nav-icon">🚚</span> Tracking Pengiriman</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Laporan sedang dalam pengembangan','info')"><span class="nav-icon">📊</span> Laporan</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Monitoring DO sedang dalam pengembangan','info')"><span class="nav-icon">📈</span> Monitoring DO</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Rekap sedang dalam pengembangan','info')"><span class="nav-icon">📋</span> Rekap Bahan Ajar</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Histori sedang dalam pengembangan','info')"><span class="nav-icon">🕓</span> Histori Transaksi</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-item" onclick="logout()" id="btnLogout" style="color:var(--accent-red)"><span class="nav-icon">🚪</span> Keluar</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>🚚 Tracking Pengiriman</h1>
+          <p>Lacak status pengiriman bahan ajar dengan nomor Delivery Order</p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-section">
+        <h2 class="section-title">Cari Delivery Order</h2>
+        <div class="search-bar">
+          <input type="text" id="inputDO" placeholder="Masukkan Nomor DO, contoh: 2023001234" onkeydown="if(event.key==='Enter')searchTracking()">
+          <button class="btn btn-primary" onclick="searchTracking()" id="btnCariDO">🔍 Cari</button>
+        </div>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+          💡 Coba nomor DO: <span class="tag-hint" style="cursor:pointer" onclick="document.getElementById('inputDO').value='2023001234';searchTracking()">2023001234</span>
+          <span class="tag-hint" style="cursor:pointer" onclick="document.getElementById('inputDO').value='2023005678';searchTracking()">2023005678</span>
+        </p>
+      </div>
+
+      <!-- Result -->
+      <div class="tracking-result" id="trackingResult">
+        <!-- Info Cards -->
+        <div class="tracking-info-grid" id="trackingInfo"></div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+          <h2 class="section-title">Status Pengiriman</h2>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+          </div>
+          <div class="progress-status">
+            <span id="progressLabel">Diproses</span>
+            <span id="progressPercent">0%</span>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="content-card">
+          <h2 class="section-title">📍 Riwayat Perjalanan</h2>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📦</div>
+        <p>Masukkan nomor Delivery Order untuk melacak pengiriman</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>checkAuth();</script>
+</body>
+</html>

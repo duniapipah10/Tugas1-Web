@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informasi Stok Bahan Ajar - SITTA Universitas Terbuka">
+  <title>Stok Bahan Ajar - SITTA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">UT</div>
+        <div><h2>SITTA</h2><span>Universitas Terbuka</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+        <a href="stok.html" class="nav-item active"><span class="nav-icon">📚</span> Bahan Ajar</a>
+        <a href="tracking.html" class="nav-item"><span class="nav-icon">🚚</span> Tracking Pengiriman</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Laporan sedang dalam pengembangan','info')"><span class="nav-icon">📊</span> Laporan</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Monitoring DO sedang dalam pengembangan','info')"><span class="nav-icon">📈</span> Monitoring DO</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Rekap sedang dalam pengembangan','info')"><span class="nav-icon">📋</span> Rekap Bahan Ajar</a>
+        <a href="#" class="nav-item" onclick="showToast('Fitur Histori sedang dalam pengembangan','info')"><span class="nav-icon">🕓</span> Histori Transaksi</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-item" onclick="logout()" id="btnLogout" style="color:var(--accent-red)"><span class="nav-icon">🚪</span> Keluar</a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>📚 Informasi Bahan Ajar</h1>
+          <p>Kelola dan lihat stok bahan ajar yang tersedia</p>
+        </div>
+      </div>
+
+      <!-- Add Form -->
+      <div class="content-card">
+        <h2>➕ Tambah Bahan Ajar Baru</h2>
+        <form id="formTambah" onsubmit="return tambahStok(event)">
+          <div class="add-form-grid">
+            <div class="form-group">
+              <label for="inputKodeLokasi">Kode Lokasi</label>
+              <input type="text" id="inputKodeLokasi" placeholder="cth: 0JKT01" required>
+            </div>
+            <div class="form-group">
+              <label for="inputKodeBarang">Kode Barang</label>
+              <input type="text" id="inputKodeBarang" placeholder="cth: EKMA4216" required>
+            </div>
+            <div class="form-group">
+              <label for="inputNamaBarang">Nama Barang</label>
+              <input type="text" id="inputNamaBarang" placeholder="Nama bahan ajar" required>
+            </div>
+            <div class="form-group">
+              <label for="inputJenis">Jenis</label>
+              <select id="inputJenis" required>
+                <option value="BMP">BMP</option>
+                <option value="Non-BMP">Non-BMP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inputEdisi">Edisi</label>
+              <input type="text" id="inputEdisi" placeholder="cth: 1" required>
+            </div>
+            <div class="form-group">
+              <label for="inputStok">Stok</label>
+              <input type="number" id="inputStok" placeholder="0" min="0" required>
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end">
+              <button type="submit" class="btn btn-success" id="btnTambahStok" style="width:100%">➕ Tambah</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Table -->
+      <div class="content-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+          <h2 style="margin-bottom:0">📋 Daftar Bahan Ajar <span class="tag-hint" id="countBahan">0 items</span></h2>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="filterSearch" placeholder="🔍 Cari berdasarkan kode atau nama barang..." oninput="filterStok()">
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Cover</th>
+                <th>Kode Lokasi</th>
+                <th>Kode Barang</th>
+                <th>Nama Barang</th>
+                <th>Jenis</th>
+                <th>Edisi</th>
+                <th>Stok</th>
+              </tr>
+            </thead>
+            <tbody id="tabelStok"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    checkAuth();
+    renderStok();
+  </script>
+</body>
+</html>
